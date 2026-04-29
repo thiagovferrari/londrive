@@ -84,18 +84,9 @@ export default function HomePage() {
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
       <Sidebar />
       <main style={{ flex: 1, overflow: 'auto', padding: 32 }}>
-        {/* Supabase not configured banner */}
         {supabaseError && (
-          <div style={{ marginBottom: 24, padding: '14px 18px', borderRadius: 12, background: '#fffbeb', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ fontSize: 18 }}>⚙️</span>
-            <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 14, fontWeight: 600, color: '#92400e' }}>Variáveis de ambiente não configuradas no Vercel</p>
-              <p style={{ fontSize: 13, color: '#b45309', marginTop: 2 }}>
-                Vá em <strong>Vercel → Project → Settings → Environment Variables</strong> e adicione{' '}
-                <code style={{ background: '#fef3c7', padding: '1px 5px', borderRadius: 4 }}>NEXT_PUBLIC_SUPABASE_URL</code> e{' '}
-                <code style={{ background: '#fef3c7', padding: '1px 5px', borderRadius: 4 }}>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, depois faça Redeploy.
-              </p>
-            </div>
+          <div style={{ marginBottom: 24, padding: '14px 18px', borderRadius: 12, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}>
+            <p style={{ fontSize: 13, color: '#991b1b' }}>Erro ao conectar com o banco de dados. Verifique sua conexão.</p>
           </div>
         )}
         {/* Header */}
@@ -107,7 +98,7 @@ export default function HomePage() {
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <div style={{ position: 'relative' }}>
               <Search size={14} color="var(--text-tertiary)" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }} />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar pastas..." style={{ paddingLeft: 36, paddingRight: 16, height: 38, borderRadius: 10, border: '1px solid var(--border)', background: 'var(--surface)', fontSize: 14, color: 'var(--text-primary)', outline: 'none', width: 220 }} />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar pastas..." style={{ paddingLeft: 36, paddingRight: 16, height: 40, borderRadius: 12, border: '1px solid var(--border)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(10px)', fontSize: 13.5, color: 'var(--text-primary)', outline: 'none', width: 240 }} />
             </div>
             <button className="btn btn-primary" onClick={() => setShowCreate(true)}>
               <Plus size={16} /> Nova Pasta
@@ -134,8 +125,8 @@ export default function HomePage() {
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow)'; (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 14 }}>
                   <Link href={`/f/${folder.slug}`} style={{ flex: 1, textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 42, height: 42, borderRadius: 12, background: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Folder size={20} color="#6b7280" />
+                    <div style={{ width: 44, height: 44, borderRadius: 13, background: 'linear-gradient(135deg, #f8fafc, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 1px 3px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6)' }}>
+                      <Folder size={20} color="#475569" strokeWidth={1.6} />
                     </div>
                     <div>
                       <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3 }}>{folder.name}</p>

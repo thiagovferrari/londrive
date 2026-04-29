@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co'
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
+const FALLBACK_URL = 'https://bctfvcevyfqcaoejumtu.supabase.co'
+const FALLBACK_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjdGZ2Y2V2eWZxY2FvZWp1bXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5MTEyMzYsImV4cCI6MjA4NjQ4NzIzNn0.0K9Q0JCu8bHNMHFX7oPO9QVjTWml3VXJnNC5XaaICUs'
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || FALLBACK_URL
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || FALLBACK_KEY
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
