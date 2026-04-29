@@ -23,10 +23,18 @@ export default function HomePage() {
     try {
       const res = await fetch('/api/folders')
       const data = await res.json()
-      if (!res.ok || data?.error) { setSupabaseError(true); setLoading(false); return }
-      setFolders(Array.isArray(data) ? data.filter((f: FolderType) => f?.name) : [])
+      if (!res.ok || data?.error || !Array.isArray(data)) {
+        setSupabaseError(true)
+        setFolders([])
+        setLoading(false)
+        return
+      }
+      setFolders(data.filter((f: FolderType) => f?.id && f?.name))
       setSupabaseError(false)
-    } catch { setSupabaseError(true) }
+    } catch {
+      setSupabaseError(true)
+      setFolders([])
+    }
     setLoading(false)
   }, [])
 
@@ -80,11 +88,12 @@ export default function HomePage() {
         {supabaseError && (
           <div style={{ marginBottom: 24, padding: '14px 18px', borderRadius: 12, background: '#fffbeb', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ fontSize: 18 }}>⚙️</span>
-            <div>
-              <p style={{ fontSize: 14, fontWeight: 600, color: '#92400e' }}>Supabase não configurado</p>
+            <div style={{ flex: 1 }}>
+              <p style={{ fontSize: 14, fontWeight: 600, color: '#92400e' }}>Variáveis de ambiente não configuradas no Vercel</p>
               <p style={{ fontSize: 13, color: '#b45309', marginTop: 2 }}>
-                Edite o arquivo <code style={{ background: '#fef3c7', padding: '1px 5px', borderRadius: 4 }}>.env.local</code> com sua URL e Anon Key do Supabase.{' '}
-                <a href="/setup" style={{ color: '#92400e', fontWeight: 600 }}>Ver guia de configuração →</a>
+                Vá em <strong>Vercel → Project → Settings → Environment Variables</strong> e adicione{' '}
+                <code style={{ background: '#fef3c7', padding: '1px 5px', borderRadius: 4 }}>NEXT_PUBLIC_SUPABASE_URL</code> e{' '}
+                <code style={{ background: '#fef3c7', padding: '1px 5px', borderRadius: 4 }}>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, depois faça Redeploy.
               </p>
             </div>
           </div>
@@ -93,7 +102,7 @@ export default function HomePage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
           <div>
             <h1 style={{ fontSize: 28, fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.5px' }}>LonDrive</h1>
-            <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{folders.length} pasta{folders.length !== 1 ? 's' : ''}</p>
+            <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{folders.length} pasta{folders.length !== 1 ? 's' : ''} salvas</p>
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <div style={{ position: 'relative' }}>
